@@ -1,0 +1,74 @@
+{
+  "name": "fish-game",
+  "productName": "BigFish",
+  "version": "1.0.0",
+  "description": "大鱼吃小鱼 - Windows 桌面版 (Electron + Vite + Phaser 3)",
+  "private": true,
+  "author": "fish-game",
+  "license": "MIT",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "audit": "node scripts/audit.cjs",
+    "check": "npm run audit && npm run build",
+    "preview": "vite preview",
+    "desktop:start": "npm run build && electron .",
+    "desktop:build": "npm run build && electron-builder --win --x64"
+  },
+  "devDependencies": {
+    "electron": "43.1.1",
+    "electron-builder": "26.15.3",
+    "vite": "8.2.1"
+  },
+  "dependencies": {
+    "phaser": "3.90.0"
+  },
+  "build": {
+    "appId": "com.fishgame.bigfish",
+    "productName": "BigFish",
+    "electronDist": "node_modules/electron/dist",
+    "compression": "store",
+    "asar": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "THIRD_PARTY_NOTICES.md",
+      "package.json"
+    ],
+    "win": {
+      "signExecutable": false,
+      "icon": "public/assets/fish-game/icons/fish-game-icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "大鱼吃小鱼",
+      "artifactName": "BigFish-Setup-${version}-x64.${ext}"
+    },
+    "portable": {
+      "artifactName": "BigFish-Portable-${version}-x64.${ext}"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.mp3 binary
+*.wav binary
+*.ogg binary
+*.exe binary
+*.zip binary
+*.asar binary
+
+public/assets/fish-game/audio/** linguist-vendored
+public/assets/fish-game/ui-icons/** linguist-vendored
+public/assets/fish-game/ui-icons/Icon_Catalog.json -diff

@@ -1,0 +1,169 @@
+{
+  "player": {
+    "stages": [
+      { "key": "player-stage-01", "path": "sprites/player-stage-01.png", "minScore": 0, "displayWidth": 84, "baseFacing": "right" },
+      { "key": "player-stage-02", "path": "sprites/player-stage-02.png", "minScore": 90, "displayWidth": 145, "baseFacing": "right" },
+      { "key": "player-stage-03", "path": "sprites/player-stage-03.png", "minScore": 280, "displayWidth": 195, "baseFacing": "right" },
+      { "key": "player-stage-04", "path": "sprites/player-stage-04.png", "minScore": 700, "displayWidth": 300, "baseFacing": "left" },
+      { "key": "player-stage-05", "path": "sprites/player-stage-05.png", "minScore": 1500, "displayWidth": 380, "baseFacing": "left" },
+      { "key": "player-stage-06", "path": "sprites/player-stage-06.png", "minScore": 3200, "displayWidth": 720, "baseFacing": "right", "canEatBoss": true }
+    ]
+  },
+  "boss": {
+    "key": "great-white-shark",
+    "path": "sprites/great-white-shark.png",
+    "displayWidth": 720,
+    "baseFacing": "right",
+    "singleton": true
+  },
+  "predators": {
+    "barracuda": {
+      "path": "sprites/barracuda.png",
+      "rawPath": "raw/barracuda-source.png",
+      "optionalAssetKey": "predator-barracuda",
+      "fallbackTexture": "fish-barracuda",
+      "displayWidth": 380,
+      "combatSize": 342,
+      "warningMs": 700,
+      "lockMs": 150,
+      "dashSpeed": 350,
+      "visibleMs": 5000,
+      "edibleFromStage": 4,
+      "poolCount": 2,
+      "behavior": "telegraph-lock-and-dash"
+    },
+    "hammerhead": {
+      "path": "sprites/hammerhead.png",
+      "rawPath": "raw/hammerhead-source.png",
+      "optionalAssetKey": "predator-hammerhead",
+      "fallbackTexture": "fish-hammerhead",
+      "displayWidth": 440,
+      "combatSize": 390,
+      "speed": 145,
+      "trackingSpeed": 135,
+      "visibleMs": 11500,
+      "edibleFromStage": 5,
+      "poolCount": 1,
+      "behavior": "vertical-tracking"
+    },
+    "anglerfish": {
+      "path": "sprites/anglerfish.png",
+      "rawPath": "raw/anglerfish-source.png",
+      "optionalAssetKey": "predator-anglerfish",
+      "fallbackTexture": "fish-anglerfish",
+      "displayWidth": 360,
+      "combatSize": 310,
+      "slowRadius": 200,
+      "slowScale": 0.62,
+      "visibleMs": 14000,
+      "edibleFromStage": 4,
+      "poolCount": 1,
+      "behavior": "slow-aura"
+    }
+  },
+  "predatorSchedule": {
+    "stage3": {
+      "minScore": 280,
+      "maxActive": 1,
+      "kinds": ["barracuda", "anglerfish"]
+    },
+    "stage4": {
+      "minScore": 700,
+      "maxActive": 1,
+      "kinds": ["barracuda", "hammerhead", "anglerfish"]
+    },
+    "stage5": {
+      "minScore": 1500,
+      "maxActive": 2,
+      "kinds": ["barracuda", "hammerhead", "anglerfish"]
+    },
+    "final": {
+      "minScore": 3200,
+      "maxActive": 3,
+      "kinds": ["barracuda", "hammerhead", "anglerfish"]
+    }
+  },
+  "smallFish": [
+    { "key": "small-fish-01", "path": "sprites/small-fish-01.png", "sizeTier": 0.6, "score": 10 },
+    { "key": "small-fish-02", "path": "sprites/small-fish-02.png", "sizeTier": 0.7, "score": 12 },
+    { "key": "small-fish-03", "path": "sprites/small-fish-03.png", "sizeTier": 0.8, "score": 14 },
+    { "key": "small-fish-04", "path": "sprites/small-fish-04.png", "sizeTier": 0.9, "score": 16 }
+  ],
+  "mediumFish": [
+    { "key": "medium-fish-01", "path": "sprites/medium-fish-01.png", "sizeTier": 1.5, "score": 25 },
+    { "key": "medium-fish-02", "path": "sprites/medium-fish-02.png", "sizeTier": 1.7, "score": 28 },
+    { "key": "medium-fish-03", "path": "sprites/medium-fish-03.png", "sizeTier": 1.9, "score": 32 },
+    { "key": "medium-fish-04", "path": "sprites/medium-fish-04.png", "sizeTier": 2.1, "score": 36 }
+  ],
+  "largeFish": [
+    { "key": "large-fish-01", "path": "sprites/large-fish-01.png", "sizeTier": 2.4, "score": 0 },
+    { "key": "large-fish-02", "path": "sprites/large-fish-02.png", "sizeTier": 3.0, "score": 0 }
+  ],
+  "backgrounds": {
+    "game": "backgrounds/game-background-clean.png",
+    "menu": "backgrounds/menu-background.png",
+    "keyArt": "backgrounds/key-art.png"
+  },
+  "decorations": {
+    "atlas": "decorations/ocean-decorations.png",
+    "directory": "decorations/"
+  },
+  "effects": {
+    "sparkle": "effects/sparkle.png",
+    "growthRing": "effects/growth-ring.png",
+    "scoreBurst": "effects/score-burst.png",
+    "invincibleRing": "effects/invincible-ring.png",
+    "bubblePop": "effects/bubble-pop.png",
+    "bubbleTrail": "effects/bubble-trail.png",
+    "hitFlashA": "effects/hit-flash-a.png",
+    "hitFlashB": "effects/hit-flash-b.png",
+    "dangerFlash": "effects/danger-flash.png",
+    "waterSplash": "effects/water-splash.png",
+    "waterSwirl": "effects/water-swirl.png"
+  },
+  "audio": {
+    "bgm": [
+      "audio/bgm/aquarium.mp3",
+      "audio/bgm/aquatic-city-vanished.mp3",
+      "audio/bgm/deep-tones.mp3",
+      "audio/bgm/the-abyss.mp3"
+    ],
+    "ambient": [
+      "audio/water/loop_water_01.ogg",
+      "audio/water/loop_water_02.ogg",
+      "audio/water/loop_bubbles_1.ogg",
+      "audio/water/loop_bubbles_02.ogg"
+    ],
+    "ui": [
+      "audio/kenney/ui/click1.ogg",
+      "audio/kenney/ui/rollover1.ogg",
+      "audio/kenney/ui/mouseclick1.ogg",
+      "audio/kenney/digital/powerUp1.ogg"
+    ],
+    "gameplay": [
+      "audio/water/splash_01.ogg",
+      "audio/water/bubble_01.ogg",
+      "audio/creature/eat_01.ogg",
+      "audio/creature/eat_02.ogg",
+      "audio/creature/burble_01.ogg",
+      "audio/creature/cute_01.ogg",
+      "audio/creature/hurt_01.ogg"
+    ],
+    "directories": {
+      "kenneyUi": "audio/kenney/ui/",
+      "kenneyDigital": "audio/kenney/digital/",
+      "kenneyJingles": "audio/kenney/jingles/",
+      "water": "audio/water/",
+      "creature": "audio/creature/",
+      "interface": "audio/interface/"
+    }
+  },
+  "icons": {
+    "png": "icons/fish-game-icon.png",
+    "windows": "icons/fish-game-icon.ico"
+  },
+  "uiIcons": {
+    "directory": "ui-icons/svg/",
+    "catalog": "ui-icons/Icon_Catalog.json"
+  }
+}

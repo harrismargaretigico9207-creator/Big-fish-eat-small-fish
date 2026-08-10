@@ -1,0 +1,31 @@
+# Dependencies and build output
+node_modules/
+dist/
+release/
+coverage/
+
+# Local test and development artifacts
+.smoke-userdata/
+test-artifacts/
+smoke-results.json
+.vite-dev.*.log
+*.log
+*.tmp
+*.blockmap
+builder-debug.yml
+
+# Local handoff notes and app data
+HANDOFF.md
+BigFish-Data/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+Desktop.ini
